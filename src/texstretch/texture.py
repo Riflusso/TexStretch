@@ -4,10 +4,12 @@ import numpy as np
 from OpenGL import GL
 from PIL import Image, ImageDraw
 
+from .styles import BLUE_RGBA, MAUVE_RGBA, SURFACE_RGBA
+
 
 def _generate_fallback_image(size: int = 256) -> Image.Image:
     """Генерирует тестовую текстуру в палитре Catppuccin Mocha, если файл не найден."""
-    img = Image.new("RGBA", (size, size), (49, 50, 68, 255))  # Surface0
+    img = Image.new("RGBA", (size, size), SURFACE_RGBA)
     draw = ImageDraw.Draw(img)
 
     tile = size // 8
@@ -15,10 +17,9 @@ def _generate_fallback_image(size: int = 256) -> Image.Image:
         for col in range(8):
             if (row + col) % 2 == 0:
                 x0, y0 = col * tile, row * tile
-                draw.rectangle([x0, y0, x0 + tile - 1, y0 + tile - 1], fill=(137, 180, 250, 255))  # Blue
+                draw.rectangle([x0, y0, x0 + tile - 1, y0 + tile - 1], fill=BLUE_RGBA)
 
-    # Контрастная рамка по краям текстуры, чтобы было чётко видно границы при растяжении
-    draw.rectangle([0, 0, size - 1, size - 1], outline=(203, 166, 247, 255), width=6)  # Mauve
+    draw.rectangle([0, 0, size - 1, size - 1], outline=MAUVE_RGBA, width=6)
     return img
 
 
@@ -47,7 +48,6 @@ def load_texture(image_path: str = "assets/texture.png") -> tuple[int, int, int]
 
 
 def draw_texture(tex_id: int, x: float, y: float, width: float, height: float) -> None:
-    """Рисует текстуру в прямоугольнике от (x, y) размером (width, height)."""
     GL.glEnable(GL.GL_TEXTURE_2D)
     GL.glBindTexture(GL.GL_TEXTURE_2D, tex_id)
     GL.glColor3f(1.0, 1.0, 1.0)
