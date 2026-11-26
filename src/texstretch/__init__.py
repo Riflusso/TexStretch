@@ -1,5 +1,3 @@
-def main() -> None:
-    print("Hello from texstretch!")
+from .main import main
 
-if __name__ == "__main__":
-    main()
+__all__ = ["main"]
